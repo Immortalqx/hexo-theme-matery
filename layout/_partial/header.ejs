@@ -1,6 +1,6 @@
 <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="<%- url_for() %>" class="waves-effect waves-light">
                     <% if (theme.logo !== undefined && theme.logo.length > 0) { %>
@@ -16,5 +16,7 @@
             <%- partial('_partial/github-link') %>
         <% } %>
     </nav>
+
+    <%- partial('_partial/mobile-nav') %>
 
 </header>

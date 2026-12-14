@@ -2,6 +2,17 @@
 var colorArr = ['#F9EBEA', '#F5EEF8', '#D5F5E3', '#E8F8F5', '#FEF9E7',
     '#F8F9F9', '#82E0AA', '#D7BDE2', '#A3E4D7', '#85C1E9', '#F8C471', '#F9E79F', '#FFF'];
 var colorCount = colorArr.length;
+// 标签颜色改成半透明，玻璃底下的颜色才能透出来
+var toRgba = function (hex, alpha) {
+    var h = hex.replace('#', '');
+    if (h.length === 3) {
+        h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    var r = parseInt(h.substr(0, 2), 16);
+    var g = parseInt(h.substr(2, 2), 16);
+    var b = parseInt(h.substr(4, 2), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+};
 var hashCode = function (str) {
     if (!str && str.length === 0) {
         return 0;
@@ -34,7 +45,7 @@ var isTag = is_tag();
                 <a href="<%- url_for(tag.path) %>" title="<%- tag.name %>: <%- tag.length %>">
                     <span class="chip center-align waves-effect waves-light
                             <% if (isTag && tag.name == page.tag) { %> chip-active <% } else { %> chip-default <% } %>"
-                            data-tagname="<%- tag.name %>" style="background-color: <%- color %>;"><%- tag.name %>
+                            data-tagname="<%- tag.name %>" style="background-color: <%- toRgba(color, 0.58) %>;"><%- tag.name %>
                         <span class="tag-length"><%- tag.length %></span>
                     </span>
                 </a>
