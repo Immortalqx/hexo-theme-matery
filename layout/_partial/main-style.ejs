@@ -16,7 +16,7 @@
         darkStyleLink.type = 'text/css';
         darkStyleLink.href = '<%- theme.jsDelivr.url %><%- url_for(theme.libs.css.dark) %>';
 
-        if (localStorage.getItem('isDark') === '1') {
+        if (localStorage.getItem('isDark') !== '0') {
             darkStyleLink.media = 'all';
         } else {
             darkStyleLink.media = 'none';
