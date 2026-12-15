@@ -26,6 +26,14 @@
             headingSelector: '<%- theme.toc.heading %>'
         });
 
+        // A post without usable h2/h3/h4 headings should not leave an empty TOC panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            let tocPanel = document.getElementById('toc-aside');
+            let tocBtn = document.getElementById('floating-toc-btn');
+            if (tocPanel) tocPanel.style.display = 'none';
+            if (tocBtn) tocBtn.style.display = 'none';
+        }
+
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
         let $tocWidget = $('.toc-widget');

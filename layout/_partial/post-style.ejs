@@ -1,5 +1,6 @@
 <%
-    var isTocEnable = theme.toc.enable && String(page.toc) !== 'false';
+    var hasTocHeadings = /<h[2-4][\s>]/i.test(page.content || '');
+    var isTocEnable = theme.toc.enable && page.toc !== false && String(page.toc).toLowerCase() !== 'false' && hasTocHeadings;
 %>
 
 <% if (isTocEnable) { %>
