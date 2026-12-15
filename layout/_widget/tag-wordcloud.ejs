@@ -2,7 +2,25 @@
 <style type="text/css">
     #tag-wordcloud {
         width: 100%;
-        height: 300px;
+        height: 560px;
+        font-size: 19px;
+        line-height: 1.15;
+    }
+
+    #tag-wordcloud span {
+        font-weight: 700;
+    }
+
+    #tag-wordcloud a {
+        color: inherit !important;
+    }
+
+    #tag-wordcloud a:hover {
+        opacity: .72;
+    }
+
+    body.DarkMode #tag-wordcloud a {
+        filter: brightness(1.6);
     }
 </style>
 
@@ -16,8 +34,14 @@
 <script type="text/javascript">
     <%
     let tagWordArr = [];
-    site.tags.map(function(tag) {
-        tagWordArr.push({'text': tag.name, 'weight': tag.length, 'link': decodeURI(url_for(tag.path))});
+    let tagCloudColors = ['#0B4F9E', '#128C8C', '#E0762B', '#7A4FA3', '#1E8A5F', '#8A7C22', '#C0397A', '#5C7290'];
+    site.tags.map(function(tag, index) {
+        tagWordArr.push({
+            'text': tag.name,
+            'weight': tag.length,
+            'link': decodeURI(url_for(tag.path)),
+            'html': {'style': 'color: ' + tagCloudColors[index % tagCloudColors.length]}
+        });
     });
 
     let tagWords = JSON.stringify(tagWordArr);

@@ -5,8 +5,10 @@
     </div>
     <% } %>
     <div class="row">
-        <div class="col l8 offset-l2 m10 offset-m1 s10 offset-s1 center-align text">
-            <%= theme.dream.text %>
+        <div class="col l10 offset-l1 m10 offset-m1 s10 offset-s1 text">
+            <% theme.dream.text.trim().split(/\n\s*\n/).forEach(function (paragraph) { %>
+            <p><%= paragraph.trim().replace(/\n/g, ' ') %></p>
+            <% }); %>
         </div>
     </div>
 </div>
