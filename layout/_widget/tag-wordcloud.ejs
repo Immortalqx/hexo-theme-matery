@@ -9,6 +9,16 @@
 
     #tag-wordcloud span {
         font-weight: 700;
+        animation: tag-word-in 0.28s ease both;
+    }
+
+    @keyframes tag-word-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
     }
 
     #tag-wordcloud a {
@@ -47,7 +57,62 @@
     let tagWords = JSON.stringify(tagWordArr);
     %>
 
-    $('#tag-wordcloud').jQCloud(<%- tagWords %>, {
-        autoResize: true
-    });
+    (function () {
+        var wordData = <%- tagWords %>;
+        var $cloud = $('#tag-wordcloud');
+        if (!$cloud.length) return;
+
+        var MAX_FONT_SIZE = 19; // desktop base font-size of the word cloud
+        var BASE_WIDTH = 1125;  // desktop container width the layout was tuned for
+        var isRendering = false;
+        var rerenderPending = false;
+
+        function renderWordCloud() {
+            if (isRendering) {
+                rerenderPending = true;
+                return;
+            }
+
+            // jQCloud writes a fixed inline width after measuring. Drop it
+            // first so the next measurement reflects the responsive container.
+            $cloud.empty().css({width: '', height: ''});
+
+            var width = $cloud[0].clientWidth;
+            if (!width) return;
+
+            // The word-cloud layout is area based. Keep its total text area
+            // roughly equal to the desktop layout by scaling the base font
+            // with the square root of the container width. On phones this
+            // caps the largest words (w10) so they no longer run off the card.
+            var scale = Math.sqrt(width / BASE_WIDTH);
+            var fontSize = Math.max(8, Math.min(MAX_FONT_SIZE, Math.round(MAX_FONT_SIZE * scale * 10) / 10));
+            $cloud.css('font-size', fontSize + 'px');
+
+            $cloud.css('visibility', '');
+            isRendering = true;
+            // Keep jQCloud's built-in delayed mode: words appear one by one
+            // instead of all at once after a long main-thread block.
+            $cloud.jQCloud(wordData, {
+                autoResize: true,
+                afterCloudRender: function () {
+                    isRendering = false;
+                    if (rerenderPending) {
+                        rerenderPending = false;
+                        renderWordCloud();
+                    }
+                }
+            });
+        }
+
+        var resizeTimer = null;
+        $(window).on('resize', function () {
+            /* hide the old layout immediately so mid-resize sizes never show
+               overflowing words; the debounced render will restore it */
+            $cloud.css('visibility', 'hidden');
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(renderWordCloud, 180);
+        });
+
+        renderWordCloud();
+    })();
 </script>
