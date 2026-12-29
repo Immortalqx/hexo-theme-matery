@@ -17,7 +17,8 @@
 
 <%
     var hasTocHeadings = /<h[2-4][\s>]/i.test(page.content || '');
-    var isTocEnable = theme.toc.enable && page.toc !== false && String(page.toc).toLowerCase() !== 'false' && hasTocHeadings;
+    var hasSeriesPosts = Boolean(page.series && site && site.posts && site.posts.filter(function (p) { return p.series === page.series; }).length > 0);
+    var isTocEnable = theme.toc.enable && page.toc !== false && String(page.toc).toLowerCase() !== 'false' && (hasTocHeadings || hasSeriesPosts);
     var containerClass = isTocEnable ? 'post-container' : 'container';
 %>
 
@@ -32,10 +33,18 @@
 </main>
 
 <% if (theme.mathjax.enable && page.mathjax) { %>
-<script src="<%- theme.mathjax.cdn %>"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="<%- theme.mathjax.cdn %>"></script>
 <% } %>
