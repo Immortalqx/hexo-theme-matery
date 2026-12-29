@@ -17,8 +17,9 @@
 
 <%
     var hasTocHeadings = /<h[2-4][\s>]/i.test(page.content || '');
-    var hasSeriesPosts = Boolean(page.series && site && site.posts && site.posts.filter(function (p) { return p.series === page.series; }).length > 0);
-    var isTocEnable = theme.toc.enable && page.toc !== false && String(page.toc).toLowerCase() !== 'false' && (hasTocHeadings || hasSeriesPosts);
+    var isPostTocAllowed = Boolean(theme.toc.enable && page.toc !== false && String(page.toc).toLowerCase() !== 'false' && hasTocHeadings);
+    var hasSeriesPosts = Boolean(theme.toc.enable && page.series && site && site.posts && site.posts.filter(function (p) { return p.series === page.series; }).length > 0);
+    var isTocEnable = isPostTocAllowed || hasSeriesPosts;
     var containerClass = isTocEnable ? 'post-container' : 'container';
 %>
 
